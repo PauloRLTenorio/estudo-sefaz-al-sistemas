@@ -2,6 +2,7 @@ import { Type } from '@angular/core';
 import { LabOauth, LabQualItil, LabQualTeste, LabSprint, LabTdd } from './comuns';
 import { LabCamadas, LabCap, LabImplantar, LabK8s, LabPipeline } from './entrega';
 import { LabKanban } from './kanban';
+import { LabApagar, LabChaves, LabDns, LabFirewall, LabHash, LabInjecao, LabQualAtaque, LabRisco, LabZeroTrust } from './reforco';
 import { LabDerrubar, LabGit, LabJwt, LabRest } from './sistemas';
 
 export interface Lab {
@@ -12,6 +13,8 @@ export interface Lab {
   faca: string;
   observe: string;
   comp: Type<unknown>;
+  /** simulação de uma aula de reforço (não dada em aula) */
+  reforco?: boolean;
 }
 
 export const LABS: Lab[] = [
@@ -30,6 +33,15 @@ export const LABS: Lab[] = [
   { id: 'qual-itil', aula: 'itil', icone: '🎧', titulo: 'Incidente, problema, mudança ou liberação?', faca: 'Classifique cada chamado.', observe: 'Restaurar x descobrir a causa.', comp: LabQualItil },
   { id: 'oauth', aula: 'acesso', icone: '🛂', titulo: 'OAuth 2.0 passo a passo', faca: 'Avance o fluxo.', observe: 'O app nunca vê sua senha.', comp: LabOauth },
   { id: 'jwt', aula: 'acesso', icone: '🎫', titulo: 'Adultere um JWT', faca: 'Troque o perfil para admin.', observe: 'Dá para ler, não dá para falsificar.', comp: LabJwt },
+  { id: 'firewall', aula: 'barreiras', reforco: true, icone: '🧱', titulo: 'Firewall e WAF em ação', faca: 'Ligue um, depois o outro.', observe: 'O que cada um deixa passar.', comp: LabFirewall },
+  { id: 'dns', aula: 'caminhos', reforco: true, icone: '📖', titulo: 'Do nome ao IP', faca: 'Avance a consulta.', observe: 'Quem só aponta e quem responde.', comp: LabDns },
+  { id: 'qual-ataque', aula: 'ataques', reforco: true, icone: '🎣', titulo: 'Que ataque é?', faca: 'Ligue cada caso ao nome.', observe: 'A pista que decide.', comp: LabQualAtaque },
+  { id: 'injecao', aula: 'ataques', reforco: true, icone: '💉', titulo: 'Injeção de SQL', faca: 'Digite o truque. Depois marque a parametrizada.', observe: 'Quando o texto vira comando.', comp: LabInjecao },
+  { id: 'zerotrust', aula: 'zero-trust', reforco: true, icone: '🛂', titulo: 'Perímetro x zero trust', faca: 'Invada nos dois modelos.', observe: 'Até onde o invasor anda.', comp: LabZeroTrust },
+  { id: 'risco', aula: 'riscos', reforco: true, icone: '⚖️', titulo: 'Matriz de risco', faca: 'Mexa na probabilidade e no impacto.', observe: 'Quando muda a resposta.', comp: LabRisco },
+  { id: 'chaves', aula: 'certificado', reforco: true, icone: '🔑', titulo: 'Qual chave usar?', faca: 'Escolha o objetivo e a chave.', observe: 'Sigilo e assinatura são opostos.', comp: LabChaves },
+  { id: 'hash', aula: 'forense', reforco: true, icone: '🧬', titulo: 'O hash denuncia', faca: 'Mude um caractere da cópia.', observe: 'O hash muda inteiro.', comp: LabHash },
+  { id: 'apagar', aula: 'forense', reforco: true, icone: '🧽', titulo: 'Apagar não é sumir', faca: 'Apague, recupere; depois sobrescreva.', observe: 'Quando não há volta.', comp: LabApagar },
 ];
 
 export const LAB = new Map(LABS.map((l) => [l.id, l]));

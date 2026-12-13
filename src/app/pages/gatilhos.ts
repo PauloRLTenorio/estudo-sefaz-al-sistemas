@@ -10,7 +10,7 @@ import { embaralhar } from '../core/util';
   template: `
     <div class="pagina">
       <h1>⚡ Gatilhos</h1>
-      <p class="suave">A banca dá a pista, você diz o nome. É o jeito mais rápido de decorar quem é quem.</p>
+      <p class="suave">A banca dá a pista, você diz o nome. É o jeito mais rápido de decorar quem é quem. O que tem ✍️ é reforço criado pelo Claude, não dado em aula.</p>
       <div class="linha">
         <button class="p" [attr.aria-pressed]="modo() === 'jogo'" (click)="modo.set('jogo')">Jogar</button>
         <button class="p" [attr.aria-pressed]="modo() === 'cola'" (click)="modo.set('cola')">Ver a cola</button>
@@ -19,7 +19,7 @@ import { embaralhar } from '../core/util';
       @if (modo() === 'jogo') {
         @if (atual(); as g) {
           <p class="mini suave">Faltam {{ fila().length }} · acertos {{ acertos() }} · erros {{ erros() }}</p>
-          <div class="cartao pista">{{ g[0] }}</div>
+          <div class="cartao pista" [class.reforco]="ehReforco(g[2])">@if (ehReforco(g[2])) { <span class="chip selo">✍️ Reforço do Claude</span><br /> }{{ g[0] }}</div>
           <div class="opcoes">
             @for (o of opcoes(); track o) {
               <button [class.certa]="escolha() && o === g[1]" [class.errada]="escolha() === o && o !== g[1]" (click)="escolher(o)">{{ o }}</button>
@@ -39,7 +39,7 @@ import { embaralhar } from '../core/util';
         <div class="rola">
           <table>
             <tr><th>Se a frase fala em…</th><th>Pense em</th></tr>
-            @for (g of todos; track g[0]) { <tr><td>{{ g[0] }}</td><td><a [routerLink]="['/aula', g[2]]"><b>{{ g[1] }}</b></a></td></tr> }
+            @for (g of todos; track g[0]) { <tr><td>{{ ehReforco(g[2]) ? '✍️ ' : '' }}{{ g[0] }}</td><td><a [routerLink]="['/aula', g[2]]"><b>{{ g[1] }}</b></a></td></tr> }
           </table>
         </div>
       }
@@ -86,6 +86,9 @@ export class GatilhosPage {
     this.acertos.set(0);
     this.erros.set(0);
     this.fila.set(embaralhar(GATILHOS));
+  }
+  ehReforco(id: string) {
+    return AULA.get(id)?.area === 'extra';
   }
   curto(id: string) {
     return AULA.get(id)?.curto;

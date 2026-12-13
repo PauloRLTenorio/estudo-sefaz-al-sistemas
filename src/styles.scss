@@ -23,6 +23,7 @@
   --projeto: #6d35c9;
   --entrega: #b2520c;
   --protecao: #a3214f;
+  --extra: #7a6200;
   --acc: var(--prim);
   --g1: #d9531e;
   --g2: #0e8a68;
@@ -58,6 +59,7 @@
   --projeto: #bd95ff;
   --entrega: #ffab6b;
   --protecao: #ff8fb4;
+  --extra: #f0d24f;
   --sombra: none;
   --g1: #ff8a5c;
   --g2: #4fd0a8;
@@ -131,6 +133,10 @@ button[aria-pressed='true'] { background: var(--acc); border-color: var(--acc); 
 .msg > :last-child { margin-bottom: 0; }
 .msg.ok strong:first-child { color: var(--ok); }
 .msg.ruim strong:first-child { color: var(--ruim); }
+
+/* ===== Reforço criado pelo Claude (não dado em aula): sempre tracejado e com selo ===== */
+.cartao.reforco, .reforco-claude .cartao { border: 2px dashed var(--extra); }
+.chip.selo { background: transparent; color: var(--extra); border: 2px dashed var(--extra); margin-left: 6px; }
 
 /* ===== Texto das aulas ===== */
 .texto ul, .texto ol { padding-left: 1.2em; margin: 0 0 0.9em; }

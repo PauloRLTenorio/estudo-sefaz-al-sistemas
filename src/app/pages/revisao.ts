@@ -30,13 +30,13 @@ const CARTOES: Cartao[] = AULAS.flatMap((a) => a.cartoes.map(([p, r], i) => ({ i
           <label class="mini filtro">Assunto
             <select (change)="escolher($any($event.target).value)">
               <option value="" [selected]="!filtro()">Todos ({{ totalCartoes }} cartões)</option>
-              @for (a of aulas; track a.id) { <option [value]="a.id" [selected]="filtro() === a.id">{{ a.num }}. {{ a.curto }}</option> }
+              @for (a of aulas; track a.id) { <option [value]="a.id" [selected]="filtro() === a.id">{{ a.area === 'extra' ? '✍️ ' : '' }}{{ a.rotulo }}. {{ a.curto }}</option> }
             </select>
           </label>
 
           @if (atual(); as c) {
             <p class="mini suave">Faltam {{ fila().length }} nesta rodada · {{ aulaCurta(c.aula) }}</p>
-            <button class="cartao flash" [class.virado]="virado()" (click)="virado.set(!virado())">
+            <button class="cartao flash" [class.reforco]="ehReforco(c.aula)" [class.virado]="virado()" (click)="virado.set(!virado())">
               <small>{{ virado() ? 'Resposta' : 'Pergunta' }}</small>
               <span>{{ virado() ? c.r : c.p }}</span>
               <small>{{ virado() ? c.p : 'toque para virar' }}</small>
@@ -57,8 +57,8 @@ const CARTOES: Cartao[] = AULAS.flatMap((a) => a.cartoes.map(([p, r], i) => ({ i
         }
         @case ('pegadinhas') {
           @for (a of aulas; track a.id) {
-            <section class="cartao">
-              <h3>{{ a.icone }} <a [routerLink]="['/aula', a.id]">{{ a.curto }}</a></h3>
+            <section class="cartao" [class.reforco]="a.area === 'extra'">
+              <h3>{{ a.icone }} <a [routerLink]="['/aula', a.id]">{{ a.curto }}</a>@if (a.area === 'extra') { <span class="chip selo">✍️ Reforço</span> }</h3>
               <ul>@for (p of a.pegadinhas; track p) { <li>{{ p }}</li> }</ul>
             </section>
           }
@@ -66,8 +66,8 @@ const CARTOES: Cartao[] = AULAS.flatMap((a) => a.cartoes.map(([p, r], i) => ({ i
         @case ('resumos') {
           <div class="linha fim"><button class="p" (click)="imprimir()">🖨 Imprimir</button></div>
           @for (a of aulas; track a.id) {
-            <section class="cartao">
-              <h3>{{ a.icone }} <a [routerLink]="['/aula', a.id]">{{ a.num }}. {{ a.titulo }}</a></h3>
+            <section class="cartao" [class.reforco]="a.area === 'extra'">
+              <h3>{{ a.icone }} <a [routerLink]="['/aula', a.id]">{{ a.rotulo }}. {{ a.titulo }}</a>@if (a.area === 'extra') { <span class="chip selo">✍️ Reforço</span> }</h3>
               <p>{{ a.em30s }}</p>
             </section>
           }
@@ -129,6 +129,9 @@ export class RevisaoPage {
     this.virado.set(false);
     // quem errou volta ao fim da fila desta rodada
     this.fila.update(([primeiro, ...resto]) => (n === 'errei' ? [...resto, primeiro] : resto));
+  }
+  ehReforco(id: string) {
+    return AULA.get(id)?.area === 'extra';
   }
   aulaCurta(id: string) {
     return AULA.get(id)?.curto;

@@ -21,7 +21,7 @@ import { SeguroPipe } from '../shared/seguro';
         <button class="p" [attr.aria-pressed]="falta()" (click)="falta.set(true)">Só o que falta</button>
         <button class="p" [attr.aria-pressed]="!falta()" (click)="falta.set(false)">Tudo</button>
       </div>
-      <p class="mini suave">Toque em 🔴 ou 🟡 para aprender em 1 minuto. Esses textos <b>não vieram das aulas</b>: são um reforço para tapar o buraco. Confira na fonte o que for decidir questão.</p>
+      <p class="mini suave">Toque em 🔴 ou 🟡 para aprender em 1 minuto. Esses textos e as aulas ✍️ <b>não vieram das aulas</b>: foram criados pelo Claude para tapar o buraco. Confira na fonte o que for decidir questão.</p>
 
       @for (b of blocos; track b.nome) {
         <section class="cartao">
@@ -31,8 +31,8 @@ import { SeguroPipe } from '../shared/seguro';
             @if (!falta() || i.sit !== 's') {
               @if (i.umMinuto) {
                 <details>
-                  <summary><span>{{ icone(i) }}</span><span><b>{{ i.item }}</b> {{ i.nome }}</span></summary>
-                  <div class="msg"><p [innerHTML]="i.umMinuto | seguro"></p></div>
+                  <summary><span>{{ icone(i) }}</span><span><b>{{ i.item }}</b> {{ i.nome }}@if (i.reforco) { <em class="chip selo">✍️ tem reforço</em> }</span></summary>
+                  <div class="msg"><p [innerHTML]="i.umMinuto | seguro"></p>@if (i.reforco) { <p><a [routerLink]="['/aula', i.reforco]">✍️ Abrir a aula de reforço →</a></p> }</div>
                 </details>
               } @else {
                 <p class="linha-item"><span>{{ icone(i) }}</span><span><b>{{ i.item }}</b> {{ i.nome }}
@@ -47,6 +47,7 @@ import { SeguroPipe } from '../shared/seguro';
     </div>
   `,
   styles: `
+    em.chip { font-style: normal; white-space: nowrap; }
     .total { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; text-align: center; }
     .total div { border-radius: 12px; padding: 8px 4px; border: 1px solid var(--linha); }
     .total b { font-size: 1.8rem; display: block; line-height: 1.2; }

@@ -1,6 +1,6 @@
 import { Component, HostListener, computed, inject, input, linkedSignal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AREAS, AULA, AULAS, Passo } from '../data';
+import { AREAS, AULA, AULAS, Passo, TOTAL_AULA, TOTAL_REFORCO } from '../data';
 import { Store } from '../core/store';
 import { Voz } from '../core/voz';
 import { LabCartao } from '../shared/lab';
@@ -13,9 +13,12 @@ import { TesteRapido } from '../shared/teste';
   imports: [RouterLink, LabCartao, QuestaoCartao, TesteRapido, SeguroPipe],
   template: `
     @if (aula(); as a) {
-      <div class="pagina" [class.compacto]="!tudo() && indice() > 0" [style.--acc]="'var(--' + a.area + ')'">
-        <p class="trilha mini"><a routerLink="/">Início</a> › {{ area() }} › Aula {{ a.num }} de {{ total }}</p>
+      <div class="pagina" [class.reforco-claude]="a.area === 'extra'" [class.compacto]="!tudo() && indice() > 0" [style.--acc]="'var(--' + a.area + ')'">
+        <p class="trilha mini"><a routerLink="/">Início</a> › {{ area() }} › {{ a.area === 'extra' ? 'Reforço ' + a.rotulo + ' de R' + totalReforco : 'Aula ' + a.num + ' de ' + total }}</p>
         <h1><span aria-hidden="true">{{ a.icone }}</span> {{ a.titulo }}</h1>
+        @if (a.area === 'extra') {
+          <div class="msg selo-aviso"><p>✍️ <strong>Criado pelo Claude.</strong> Este assunto está no edital e <b>não foi dado em aula</b>. Não veio das aulas: se algo decidir uma questão, confira na fonte.</p></div>
+        }
         <div class="linha etiquetas">
           <span class="chip">{{ a.minutos }} min</span>
           @if (a.destaque) { <span class="chip quente">{{ a.destaque }}</span> }
@@ -99,6 +102,7 @@ import { TesteRapido } from '../shared/teste';
     }
   `,
   styles: `
+    .selo-aviso { border: 2px dashed var(--extra); background: transparent; margin: 0 0 12px; }
     .compacto h1 { font-size: 1.05rem; color: var(--suave); margin-bottom: 8px; }
     .compacto .etiquetas { display: none; }
     .trilha { margin-bottom: 8px; color: var(--suave); }
@@ -129,7 +133,8 @@ export class AulaPage {
   readonly store = inject(Store);
   readonly voz = inject(Voz);
   private readonly router = inject(Router);
-  readonly total = AULAS.length;
+  readonly total = TOTAL_AULA;
+  readonly totalReforco = TOTAL_REFORCO;
 
   readonly aula = computed(() => {
     const a = AULA.get(this.id());

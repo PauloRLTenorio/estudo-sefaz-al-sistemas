@@ -1,5 +1,5 @@
 export interface Area {
-  id: 'equipe' | 'codigo' | 'projeto' | 'entrega' | 'protecao';
+  id: 'equipe' | 'codigo' | 'projeto' | 'entrega' | 'protecao' | 'extra';
   nome: string;
 }
 
@@ -19,6 +19,8 @@ export type Passo =
 export interface Aula {
   id: string;
   num: number;
+  /** número mostrado: "3" nas aulas, "R2" no reforço */
+  rotulo?: string;
   area: Area['id'];
   titulo: string;
   curto: string;

@@ -24,9 +24,9 @@ import { LabCartao } from '../shared/lab';
         <p class="suave">Mexer é o jeito mais rápido de entender. Cada uma leva um ou dois minutos.</p>
         <div class="grade">
           @for (l of labs; track l.id) {
-            <a class="cartao item" [routerLink]="['/labs', l.id]">
+            <a class="cartao item" [class.reforco]="l.reforco" [routerLink]="['/labs', l.id]">
               <span class="ico" aria-hidden="true">{{ l.icone }}</span>
-              <span><b>{{ l.titulo }}</b><small>{{ aulaDe(l.aula) }}</small></span>
+              <span><b>{{ l.titulo }}</b><small>{{ l.reforco ? '✍️ Reforço · ' : '' }}{{ aulaDe(l.aula) }}</small></span>
             </a>
           }
         </div>

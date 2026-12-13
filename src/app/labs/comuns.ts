@@ -7,7 +7,7 @@ export interface Caso {
   porque: string;
 }
 
-const MODELO = `
+export const MODELO = `
   @if (caso(); as c) {
     <p class="mini suave">{{ i() + 1 }} de {{ casos.length }} · acertos: {{ acertos() }}</p>
     <div class="palco"><p style="margin:0;font-weight:650">{{ c.texto }}</p></div>
@@ -78,13 +78,13 @@ export class LabQualItil extends Classificar {
 }
 
 /** ---- base: passo a passo com atores ---- */
-interface Etapa {
+export interface Etapa {
   titulo: string;
   texto: string;
   quem: number[];
 }
 
-const PASSOS = `
+export const PASSOS = `
   <div class="atores">
     @for (a of atores; track a.nome; let n = $index) {
       <div [class.on]="etapa().quem.includes(n)"><span aria-hidden="true">{{ a.icone }}</span><small>{{ a.nome }}</small></div>
@@ -101,7 +101,7 @@ const PASSOS = `
     <button class="p prim" (click)="i.set((i() + 1) % etapas.length)">{{ i() + 1 < etapas.length ? 'Próximo →' : '↺ Recomeçar' }}</button>
   </div>
 `;
-const ESTILO = `
+export const ESTILO = `
   .atores { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .atores div { flex: 1 1 72px; text-align: center; border: 2px solid var(--linha); border-radius: 12px; padding: 6px 4px; opacity: 0.35; transition: opacity .2s, transform .2s; }
   .atores div.on { opacity: 1; border-color: var(--acc); background: var(--prim-fraco); transform: translateY(-3px); }
@@ -114,7 +114,7 @@ const ESTILO = `
   .trilho .foi button { background: var(--prim-fraco); }
 `;
 
-abstract class Passos {
+export abstract class Passos {
   abstract readonly atores: { icone: string; nome: string }[];
   abstract readonly etapas: Etapa[];
   readonly i = signal(0);

@@ -71,7 +71,7 @@ type Filtro = 'todas' | 'novas' | 'erradas';
 })
 export class QuestoesPage {
   private readonly store = inject(Store);
-  readonly areas = AREAS;
+  readonly areas = AREAS.filter((a) => QUESTOES.some((q) => AULA.get(q.aula)?.area === a.id));
   readonly filtros: { id: Filtro; nome: string }[] = [
     { id: 'todas', nome: 'Todas' },
     { id: 'novas', nome: 'Não respondidas' },

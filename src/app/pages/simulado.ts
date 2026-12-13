@@ -15,7 +15,7 @@ interface Item {
 
 const BANCA: Item[] = QUESTOES.map((q) => ({ texto: q.texto, certo: q.certo, porque: q.porque, fonte: q.banca, aula: q.aula, id: q.id }));
 const TREINO: Item[] = AULAS.flatMap((a) =>
-  a.passos.flatMap((p) => (p.tipo === 'teste' ? p.itens.map((it) => ({ ...it, fonte: 'Afirmativa de treino', aula: a.id })) : [])),
+  a.passos.flatMap((p) => (p.tipo === 'teste' ? p.itens.map((it) => ({ ...it, fonte: a.area === 'extra' ? '✍️ Treino criado pelo Claude' : 'Afirmativa de treino', aula: a.id })) : [])),
 );
 
 @Component({

@@ -36,4 +36,18 @@ export const GATILHOS: [string, string, string][] = [
   ['header, payload, assinatura', 'JWT', 'acesso'],
   ['dois tipos diferentes de prova', 'Autenticação multifator', 'acesso'],
   ['acesso só ao necessário para a função', 'Need-to-know', 'acesso'],
+  // reforço (criado pelo Claude, não dado em aula)
+  ['lê o conteúdo HTTP e barra injeção', 'WAF', 'barreiras'],
+  ['fica na frente dos servidores e os esconde', 'Proxy reverso', 'barreiras'],
+  ['detecta e alerta, mas não bloqueia', 'IDS', 'barreiras'],
+  ['encaminhamento por rótulos', 'MPLS', 'caminhos'],
+  ['software escolhe o melhor link', 'SD-WAN', 'caminhos'],
+  ['espalha-se sozinho pela rede', 'Worm', 'ataques'],
+  ['nunca confie, sempre verifique', 'Zero trust', 'zero-trust'],
+  ['vigia o comportamento na máquina e responde', 'EDR', 'zero-trust'],
+  ['o que sobra depois do tratamento', 'Risco residual', 'riscos'],
+  ['chave privada do remetente', 'Assinatura digital', 'certificado'],
+  ['consulta online se o certificado foi revogado', 'OCSP', 'certificado'],
+  ['registro de quem pegou o vestígio, e quando', 'Cadeia de custódia', 'forense'],
+  ['esconde que existe uma mensagem', 'Esteganografia', 'forense'],
 ];

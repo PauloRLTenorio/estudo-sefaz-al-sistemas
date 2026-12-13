@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AREAS, AULA, AULAS, QUESTOES } from '../data';
+import { AREAS, AULA, AULAS, QUESTOES, TOTAL_AULA } from '../data';
 import { LABS } from '../labs/registro';
 import { Store } from '../core/store';
 
@@ -25,27 +25,34 @@ const CENAS: Record<string, string> = {
   template: `
     <div class="pagina">
       <h1>Sistemas e infraestrutura, em uma história só</h1>
-      <p class="suave">A SEFAZ vai criar um sistema de nota fiscal. Siga as {{ total }} paradas: em cada uma, uma ideia, uma coisa para mexer e as questões da banca.</p>
+      <p class="suave">A SEFAZ vai criar um sistema de nota fiscal. Siga as {{ totalAula }} paradas: em cada uma, uma ideia, uma coisa para mexer e as questões da banca.</p>
       <div class="linha">
         <a class="botao prim" [routerLink]="['/aula', proxima().id]">{{ store.estado().ultima ? 'Continuar' : 'Começar' }}: {{ proxima().curto }} →</a>
         <a class="botao" routerLink="/gatilhos">⚡ 5 minutos: gatilhos</a>
       </div>
       <div class="geral">
-        <div class="entre mini"><span>{{ feitas() }} de {{ total }} paradas</span><span>{{ respondidas() }} de {{ nQuestoes }} questões</span></div>
+        <div class="entre mini"><span>{{ feitas() }} de {{ total }} aulas e reforços</span><span>{{ respondidas() }} de {{ nQuestoes }} questões</span></div>
         <div class="barra"><i [style.width.%]="(feitas() / total) * 100"></i></div>
       </div>
       <p class="msg aviso mini"><strong>Pouco tempo?</strong> Faça primeiro Scrum, DevOps, API REST e Arquitetura.</p>
 
       @for (area of areas; track area.id) {
-        <h2 class="area" [style.--acc]="'var(--' + area.id + ')'">{{ area.nome }}</h2>
+        @if (area.id === 'extra') {
+          <div class="separa">
+            <h2>✍️ Reforço criado pelo Claude</h2>
+            <p>Daqui para baixo é o que o edital pede e <b>não foi dado em aula</b>. Foi escrito para tapar o buraco; não veio das aulas.</p>
+          </div>
+        } @else {
+          <h2 class="area" [style.--acc]="'var(--' + area.id + ')'">{{ area.nome }}</h2>
+        }
         <ol class="estrada" [style.--acc]="'var(--' + area.id + ')'">
           @for (a of porArea(area.id); track a.id) {
-            <li [class.feita]="store.estado().feitas[a.id]">
-              <span class="marco">{{ store.estado().feitas[a.id] ? '✓' : a.num }}</span>
+            <li [class.feita]="store.estado().feitas[a.id]" [class.extra]="a.area === 'extra'">
+              <span class="marco">{{ store.estado().feitas[a.id] ? '✓' : a.rotulo }}</span>
               <a class="cartao" [routerLink]="['/aula', a.id]">
                 <span class="ico" aria-hidden="true">{{ a.icone }}</span>
                 <span class="txt">
-                  <b>{{ a.curto }}</b>
+                  <b>{{ a.area === 'extra' ? '✍️ ' : '' }}{{ a.curto }}</b>
                   <span class="cena">{{ cenas[a.id] }}</span>
                   <small>{{ a.minutos }} min@if (a.destaque) { · <i>{{ a.destaque }}</i> }</small>
                 </span>
@@ -64,6 +71,11 @@ const CENAS: Record<string, string> = {
     </div>
   `,
   styles: `
+    .separa { margin: 30px 0 12px; padding: 12px 14px; border: 2px dashed var(--extra); border-radius: var(--r); }
+    .separa h2 { color: var(--extra); font-size: 1.1rem; margin-bottom: 4px; }
+    .separa p { margin: 0; font-size: 0.92rem; }
+    .extra a.cartao { border-style: dashed; border-width: 2px; border-left-width: 5px; }
+    .extra .marco { border-style: dashed; font-size: 0.85rem; }
     .geral { margin: 16px 0 12px; }
     .geral .barra { margin-top: 5px; }
     .area { margin: 24px 0 10px; font-size: 1.05rem; color: var(--acc); }
@@ -86,6 +98,7 @@ export class InicioPage {
   readonly areas = AREAS;
   readonly cenas = CENAS;
   readonly total = AULAS.length;
+  readonly totalAula = TOTAL_AULA;
   readonly nQuestoes = QUESTOES.length;
   readonly nLabs = LABS.length;
   readonly feitas = computed(() => AULAS.filter((a) => this.store.estado().feitas[a.id]).length);
