@@ -1,0 +1,1 @@
+function a(n,o=Math.random){let t=[...n];for(let r=t.length-1;r>0;r--){let e=Math.floor(o()*(r+1));[t[r],t[e]]=[t[e],t[r]]}return t}function i(n){let o=Math.floor(n/60),t=n%60;return`${o}:${String(t).padStart(2,"0")}`}export{a,i as b};

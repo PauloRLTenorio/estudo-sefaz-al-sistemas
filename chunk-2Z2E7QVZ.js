@@ -1,0 +1,1 @@
+import{aa as s,e,s as i}from"./chunk-NPJN54VB.js";var a=class r{s=e(s);transform(t){return this.s.bypassSecurityTrustHtml(t)}static \u0275fac=function(m){return new(m||r)};static \u0275pipe=i({name:"seguro",type:r,pure:!0})};export{a};
